@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% load humanize %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card stat-card">
+            <div class="stat-title">총 매출액</div>
+            <div class="stat-value text-primary">₩{{ total_sales|intcomma }}</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card">
+            <div class="stat-title">총 주문 수</div>
+            <div class="stat-value">{{ order_count|intcomma }}건</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card">
+            <div class="stat-title">등록 상품 수</div>
+            <div class="stat-value">{{ product_count|intcomma }}개</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card">
+            <div class="stat-title">총 직원 수</div>
+            <div class="stat-value">{{ employee_count|intcomma }}명</div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Recent Orders -->
+    <div class="col-md-8">
+        <div class="card p-4">
+            <h5 class="mb-4">최근 주문 내역</h5>
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>주문번호</th>
+                            <th>고객명</th>
+                            <th>상태</th>
+                            <th>금액</th>
+                            <th>날짜</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for order in recent_orders %}
+                        <tr>
+                            <td>#{{ order.id }}</td>
+                            <td>{{ order.customer.name }}</td>
+                            <td>
+                                <span
+                                    class="badge {% if order.status == 'COMPLETED' %}bg-success{% elif order.status == 'PENDING' %}bg-warning{% else %}bg-secondary{% endif %}">
+                                    {{ order.get_status_display }}
+                                </span>
+                            </td>
+                            <td>₩{{ order.total_amount|intcomma }}</td>
+                            <td>{{ order.created_at|date:"Y-m-d" }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="5" class="text-center text-muted">주문 내역이 없습니다.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Low Stock Alerts -->
+    <div class="col-md-4">
+        <div class="card p-4">
+            <h5 class="mb-4 text-danger">⚠️ 재고 부족 알림</h5>
+            <ul class="list-group list-group-flush">
+                {% for product in low_stock_products %}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    {{ product.name }}
+                    <span class="badge bg-danger rounded-pill">{{ product.stock_quantity }}개</span>
+                </li>
+                {% empty %}
+                <li class="list-group-item text-muted">재고 부족 상품이 없습니다.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}
