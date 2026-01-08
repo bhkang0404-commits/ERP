@@ -2,51 +2,63 @@
 {% load humanize %}
 
 {% block content %}
-<div class="d-flex justify-content-between align-items-center mb-4">
-    <h2>📦 상품 관리</h2>
-    <a href="/admin/inventory/product/add/" class="btn btn-primary" target="_blank">
-        + 상품 등록 (Admin)
-    </a>
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="fw-bold">재고 현황 (상품 목록)</h4>
+    <div>
+        <a href="{% url 'product_import' %}" class="btn btn-ecount-red me-1">
+            <span class="small">📂 Excel/CSV 일괄등록</span>
+        </a>
+        <a href="/admin/inventory/product/add/" class="btn btn-outline-secondary btn-sm" target="_blank">
+            + 신규등록
+        </a>
+    </div>
 </div>
 
-<div class="card p-4">
-    <div class="table-responsive">
-        <table class="table table-hover align-middle">
-            <thead class="table-light">
-                <tr>
-                    <th>SKU</th>
-                    <th>카테고리</th>
-                    <th>상품명</th>
-                    <th>가격</th>
-                    <th>재고</th>
-                    <th>등록일</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for product in products %}
-                <tr>
-                    <td><code>{{ product.sku }}</code></td>
-                    <td><span class="badge bg-secondary">{{ product.category.name }}</span></td>
-                    <td class="fw-bold">{{ product.name }}</td>
-                    <td>₩{{ product.price|intcomma }}</td>
-                    <td>
-                        {% if product.stock_quantity < 10 %} <span class="text-danger fw-bold">{{
-                            product.stock_quantity|intcomma }} (부족)</span>
-                            {% else %}
-                            <span class="text-success">{{ product.stock_quantity|intcomma }}</span>
-                            {% endif %}
-                    </td>
-                    <td class="text-muted">{{ product.created_at|date:"Y-m-d" }}</td>
-                </tr>
-                {% empty %}
-                <tr>
-                    <td colspan="6" class="text-center py-5">
-                        <p class="text-muted mb-0">등록된 상품이 없습니다.</p>
-                    </td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+<div class="card">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-compact table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="text-center" style="width: 100px;">SKU</th>
+                        <th>품목명 (상품명)</th>
+                        <th>카테고리</th>
+                        <th class="text-end">단가</th>
+                        <th class="text-end">재고수량</th>
+                        <th class="text-center">등록일자</th>
+                        <th class="text-center">관리</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for product in products %}
+                    <tr>
+                        <td class="text-center font-monospace small">{{ product.sku }}</td>
+                        <td class="fw-bold text-primary">{{ product.name }}</td>
+                        <td><span class="badge bg-light text-dark border">{{ product.category.name }}</span></td>
+                        <td class="text-end">₩{{ product.price|intcomma }}</td>
+                        <td class="text-end">
+                            {% if product.stock_quantity < 10 %} <span class="text-danger fw-bold">{{
+                                product.stock_quantity|intcomma }}</span>
+                                {% else %}
+                                <span class="text-dark">{{ product.stock_quantity|intcomma }}</span>
+                                {% endif %}
+                        </td>
+                        <td class="text-center small text-secondary">{{ product.created_at|date:"Y-m-d" }}</td>
+                        <td class="text-center">
+                            <button class="btn btn-sm btn-outline-secondary py-0 px-2"
+                                style="font-size: 11px;">수정</button>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" class="text-center py-5">
+                            <p class="text-muted mb-0">등록된 품목이 없습니다.</p>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
     </div>
 </div>
 {% endblock %}

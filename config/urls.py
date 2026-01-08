@@ -17,17 +17,21 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 from core.views import dashboard
-from inventory.views import product_list
+from inventory.views import product_list, product_import, product_download_template
 from sales.views import order_list, order_create
-from hr.views import employee_list
+from hr.views import employee_list, employee_import, employee_download_template
 from payroll.views import payslip_list
 
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("", dashboard, name="dashboard"),
     path("inventory/products/", product_list, name="product_list"),
+    path("inventory/products/import/", product_import, name="product_import"),
+    path("inventory/products/template/", product_download_template, name="product_download_template"),
     path("sales/orders/", order_list, name="order_list"),
     path("sales/orders/create/", order_create, name="order_create"),
     path("hr/employees/", employee_list, name="employee_list"),
+    path("hr/employees/import/", employee_import, name="employee_import"),
+    path("hr/employees/template/", employee_download_template, name="employee_download_template"),
     path("payroll/payslips/", payslip_list, name="payslip_list"),
 ]

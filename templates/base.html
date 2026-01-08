@@ -5,13 +5,115 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ERP System</title>
+    <title>KBH ERP</title>
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <!-- Google Fonts: Noto Sans KR for Korean text -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --ecount-navy: #1E1E2C;
+            --ecount-red: #C61E34;
+            --ecount-gray-bg: #EAEAEA;
+            --ecount-border: #D1D1D1;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: var(--ecount-gray-bg);
+            font-size: 13px;
+            /* Compact font size */
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            height: 100vh;
+            width: 250px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background-color: var(--ecount-navy);
+            color: white;
+            padding-top: 20px;
+            z-index: 1000;
+        }
+
+        .sidebar .brand {
+            font-size: 20px;
+            font-weight: bold;
+            padding: 0 20px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            text-decoration: none;
+            display: block;
+        }
+
+        .sidebar a {
+            padding: 12px 20px;
+            text-decoration: none;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.8);
+            display: block;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .sidebar a:hover {
+            color: white;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 250px;
+            padding: 20px;
+        }
+
+        /* Custom UI Elements */
+        .btn-ecount-red {
+            background-color: var(--ecount-red);
+            color: white;
+            border: none;
+            border-radius: 2px;
+            /* Square look */
+            font-size: 13px;
+            padding: 6px 16px;
+        }
+
+        .btn-ecount-red:hover {
+            background-color: #a5182a;
+            color: white;
+        }
+
+        .btn-primary {
+            background-color: #4A90E2;
+            border-color: #4A90E2;
+            border-radius: 2px;
+            font-size: 13px;
+        }
+
+        .card {
+            border: 1px solid var(--ecount-border);
+            border-radius: 0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .table-compact th,
+        .table-compact td {
+            padding: 6px 8px;
+            /* High density */
+            font-size: 12px;
+            border: 1px solid #ddd;
+            vertical-align: middle;
+        }
+
+        .table-compact thead th {
+            background-color: #F0F0F0;
+            font-weight: 700;
+            border-bottom: 2px solid #ccc;
+        }
+    </style>
     {% block extra_css %}{% endblock %}
 </head>
 
@@ -19,26 +121,25 @@
 
     <!-- Sidebar -->
     <div class="sidebar">
-        <div class="brand">KBH ERP</div>
+        <a href="{% url 'dashboard' %}" class="brand">KBH ERP</a>
         <a href="{% url 'dashboard' %}">📊 대시보드</a>
-        <a href="{% url 'product_list' %}">📦 상품 관리</a>
-        <a href="{% url 'order_list' %}">🛒 주문 내역</a>
-        <a href="{% url 'order_create' %}">✍️ 주문 등록</a>
-        <a href="{% url 'employee_list' %}">👥 직원 관리</a>
-        <a href="{% url 'payslip_list' %}">💰 급여 관리</a>
-        <div style="margin-top: 50px; border-top: 1px solid rgba(255,255,255,0.1);">
-            <a href="/admin">⚙️ 관리자 모드</a>
+        <a href="{% url 'product_list' %}">📦 재고/생산</a>
+        <a href="{% url 'order_list' %}">🛒 영업/판매</a>
+        <a href="{% url 'employee_list' %}">👥 인사/급여</a>
+        <a href="{% url 'payslip_list' %}">💰 회계/정산</a>
+
+        <div style="margin-top: 30px;">
+            <a href="/admin">⚙️ 시스템 설정 (Admin)</a>
         </div>
     </div>
 
     <!-- Main Content -->
     <div class="main-content">
         <!-- Top Navbar -->
-        <nav class="navbar navbar-expand-lg navbar-light bg-light mb-4 rounded shadow-sm"
-            style="background-color: white !important;">
+        <nav class="navbar navbar-light bg-white border-bottom mb-3 p-2" style="height: 50px;">
             <div class="container-fluid">
-                <span class="navbar-text ms-auto">
-                    환영합니다, <strong>User</strong>님
+                <span class="navbar-text ms-auto text-dark small">
+                    <strong>User</strong>님 환영합니다 | <a href="#" class="text-decoration-none text-secondary">로그아웃</a>
                 </span>
             </div>
         </nav>

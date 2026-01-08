@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="h3 fw-bold text-dark">상품 일괄 등록 (CSV)</h2>
+            <a href="{% url 'product_list' %}" class="btn btn-outline-secondary">
+                &larr; 돌아가기
+            </a>
+        </div>
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-body bg-light">
+                <h5 class="card-title fw-bold mb-3">📋 안내사항</h5>
+                <ul class="text-secondary small mb-3">
+                    <li>CSV 파일만 업로드 가능합니다.</li>
+                    <li>첫 줄은 반드시 헤더(컬럼명)여야 합니다.</li>
+                    <li>카테고리가 존재하지 않을 경우 자동으로 생성됩니다.</li>
+                </ul>
+                <a href="{% url 'product_download_template' %}" class="btn btn-outline-primary btn-sm">
+                    📥 양식 다운로드
+                </a>
+            </div>
+        </div>
+
+        <div class="card shadow">
+            <div class="card-body p-4">
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    <div class="mb-4">
+                        <label for="file-upload" class="form-label fw-bold">CSV 파일 선택</label>
+                        <input class="form-control form-control-lg" id="file-upload" name="csv_file" type="file"
+                            accept=".csv" required>
+                        <div class="form-text">최대 10MB까지 업로드 가능합니다.</div>
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            📤 업로드 및 등록
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

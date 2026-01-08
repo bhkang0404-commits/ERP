@@ -2,51 +2,65 @@
 {% load humanize %}
 
 {% block content %}
-<div class="d-flex justify-content-between align-items-center mb-4">
-    <h2>👥 직원 관리</h2>
-    <a href="/admin/hr/employee/add/" class="btn btn-primary" target="_blank">
-        + 직원 등록 (Admin)
-    </a>
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="fw-bold">인사 관리 (직원 명부)</h4>
+    <div>
+        <a href="{% url 'employee_import' %}" class="btn btn-ecount-red me-1">
+            <span class="small">📂 Excel/CSV 일괄등록</span>
+        </a>
+        <a href="/admin/hr/employee/add/" class="btn btn-outline-secondary btn-sm" target="_blank">
+            + 신규등록
+        </a>
+    </div>
 </div>
 
-<div class="card p-4">
-    <div class="table-responsive">
-        <table class="table table-hover align-middle">
-            <thead class="table-light">
-                <tr>
-                    <th>이름</th>
-                    <th>직급</th>
-                    <th>부서</th>
-                    <th>이메일</th>
-                    <th>전화번호</th>
-                    <th>상태</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for employee in employees %}
-                <tr>
-                    <td class="fw-bold">{{ employee.name }}</td>
-                    <td><span class="badge bg-info">{{ employee.get_position_display }}</span></td>
-                    <td>{{ employee.department.name|default:"-" }}</td>
-                    <td><a href="mailto:{{ employee.email }}" class="text-decoration-none">{{ employee.email }}</a></td>
-                    <td>{{ employee.phone }}</td>
-                    <td>
-                        {% if employee.is_active %}
-                        <span class="badge bg-success">재직중</span>
-                        {% else %}
-                        <span class="badge bg-secondary">퇴사</span>
-                        {% endif %}
-                    </td>
-                </tr>
-                {% empty %}
-                <tr>
-                    <td colspan="6" class="text-center py-5">
-                        <p class="text-muted mb-0">등록된 직원이 없습니다.</p>
-                    </td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+<div class="card">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-compact table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th style="width: 120px;">성명/ID</th>
+                        <th>부서</th>
+                        <th>직책/직급</th>
+                        <th>연락처 (이메일/H.P)</th>
+                        <th class="text-center">상태</th>
+                        <th class="text-center">관리</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for employee in employees %}
+                    <tr>
+                        <td class="fw-bold text-primary">{{ employee.name }}</td>
+                        <td>{{ employee.department.name|default:"(미배정)" }}</td>
+                        <td><span class="badge bg-light text-dark border">{{ employee.get_position_display }}</span>
+                        </td>
+                        <td>
+                            <div class="small">{{ employee.email }}</div>
+                            <div class="small text-secondary">{{ employee.phone }}</div>
+                        </td>
+                        <td class="text-center">
+                            {% if employee.is_active %}
+                            <span class="badge bg-success rounded-pill" style="font-size: 10px;">재직</span>
+                            {% else %}
+                            <span class="badge bg-secondary rounded-pill" style="font-size: 10px;">퇴사</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-center">
+                            <button class="btn btn-sm btn-outline-secondary py-0 px-2"
+                                style="font-size: 11px;">인사카드</button>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center py-5">
+                            <p class="text-muted mb-0">등록된 직원이 없습니다.</p>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
     </div>
 </div>
 {% endblock %}
